@@ -1,3 +1,13 @@
+# Next writes a plain static site to out/, and Netlify publishes that folder.
 [build]
-    command = "npm run build && npm run export"
-    publish = "out"
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Links on the old site pointed at this path and returned 404.
+[[redirects]]
+  from = "/public/documents/*"
+  to = "/documents/:splat"
+  status = 301
