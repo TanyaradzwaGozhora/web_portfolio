@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "export": "echo \"Nothing to do: 'next build' already wrote out/. This step replaces the old 'next export' command.\""
   },
   "dependencies": {
     "next": "16.5.3",

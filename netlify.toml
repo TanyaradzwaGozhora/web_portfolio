@@ -1,10 +1,15 @@
 # Next writes a plain static site to out/, and Netlify publishes that folder.
 [build]
-  command = "npm run build"
+  command = "npm run build && npm run export"
   publish = "out"
 
+# The Netlify project has an old Next.js plugin installed from its dashboard (2021).
+# It cannot read Next 16 and is not needed for a static site. Old versions of it step
+# aside when the build runs a script that mentions "next export" (see package.json);
+# newer versions step aside for NETLIFY_NEXT_PLUGIN_SKIP.
 [build.environment]
   NODE_VERSION = "24"
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
 # Links on the old site pointed at this path and returned 404.
 [[redirects]]
