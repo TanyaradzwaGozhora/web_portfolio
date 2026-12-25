@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* Five colours. Blue ink on white paper, one violet for anything you can press. */
+:root {
+  --paper: #ffffff;
+  --ink: #1b3a78;
+  --quiet: #566a90;
+  --violet: #7a22b5;
+  --rule: rgb(27 58 120 / 0.18);
+  --wash: rgb(27 58 120 / 0.05);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --paper: #15161f;
+  --ink: #d6e4ff;
+  --quiet: #97abd0;
+  --violet: #cb97f5;
+  --rule: rgb(214 228 255 / 0.2);
+  --wash: rgb(214 228 255 / 0.06);
+  color-scheme: dark;
+}
+/* Without JavaScript the page still follows the device setting. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --paper: #15161f;
+    --ink: #d6e4ff;
+    --quiet: #97abd0;
+    --violet: #cb97f5;
+    --rule: rgb(214 228 255 / 0.2);
+    --wash: rgb(214 228 255 / 0.06);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-quiet: var(--quiet);
+  --color-violet: var(--violet);
+  --color-rule: var(--rule);
+  --color-wash: var(--wash);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+::selection {
+  background: var(--violet);
+  color: var(--paper);
+}
+p {
+  text-wrap: pretty;
+}
+
+.link {
+  color: var(--violet);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, var(--violet) 45%, transparent);
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
+/* The theme buttons show which one is on without waiting for JavaScript. */
+:root[data-theme="light"] [data-sets="light"],
+:root[data-theme="dark"] [data-sets="dark"] {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--violet);
+}
+
+input[type="range"] {
+  accent-color: var(--violet);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0ms !important;
+  }
+}

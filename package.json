@@ -1,27 +1,29 @@
 {
-  "name": "portfolio_nextjs",
+  "name": "tanyaradzwagozhora-site",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && next export",
-    "export": "next export",
-    "start": "next start"
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "export": "echo \"Nothing to do: 'next build' already wrote out/. This step replaces the old 'next export' command.\""
   },
   "dependencies": {
-    "@material-ui/core": "^4.12.2",
-    "aos": "^2.3.4",
-    "next": "^11.1.0",
-    "react": "^17.0.2",
-    "react-animate-on-scroll": "^2.1.5",
-    "react-countup": "^5.1.0",
-    "react-device-detect": "^1.17.0",
-    "react-dom": "17.0.2",
-    "react-icons": "^4.2.0",
-    "react-reveal": "^1.2.2",
-    "react-typist": "^2.0.5",
-    "styled-components": "^5.3.0",
-    "styled-normalize": "^8.0.7",
-    "use-count-up": "^2.3.1"
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "smol-toml": "^1.9.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^6.0.0",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
   }
 }

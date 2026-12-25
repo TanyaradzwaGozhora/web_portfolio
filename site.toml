@@ -1,0 +1,316 @@
+# What the site says, in one place. Edit here, then run:  npm run build
+# This file is public. Put nothing in it that shouldn't be.
+#
+# source  = where the fact comes from
+# checked = the day it was last compared with that source
+
+[intro]
+paragraphs = [
+  "I’m Tanya, a software engineer. I worked on Amazon S3 in Vancouver, and in January 2027 I start a thesis-based master’s in Computing Science at the University of Alberta.",
+  "I’m interested in speech and language technology for Shona and other low-resource languages.",
+]
+description = "Software engineer starting a master’s in Computing Science at the University of Alberta in January 2027. Interested in speech and language technology for Shona and other low-resource languages."
+source = "CV"
+checked = 2026-12-24
+
+# ---- The small italic line under each section heading.
+
+[section_notes]
+projects = "Things I’ve had the chance to do"
+writing = "Things I’ve written about, mostly theological"
+work = "Places I’ve had the chance to work"
+education = "Places I’ve had the chance to learn"
+
+
+# ---- Contact links, in the order shown.
+
+[[links]]
+name = "CV"
+url = "/documents/Tanya.pdf"
+[[links]]
+name = "Email"
+url = "mailto:tanyaradzwagozhora@gmail.com"
+[[links]]
+name = "GitHub"
+url = "https://github.com/TanyaradzwaGozhora"
+[[links]]
+name = "LinkedIn"
+url = "https://www.linkedin.com/in/tanyaradzwa-gozhora-8941b519a/"
+
+
+
+# ---- Projects. cv = words on the matching CV line, if there is one.
+
+[[projects]]
+title = "Afri Speak"
+when = "Since 2026"
+text = "An app I built for learning and speaking Shona, on iPhone and Android. Among other things, learners can say a word out loud and see how close they were."
+url = "https://afri-speak.com"
+demo = "line-up"  # shows "See how the check works" under this entry
+cv = "Founder and developer, Afri Speak"
+cv_dates = "04/2026 – present"
+source = "CV, App Store, Google Play"
+checked = 2026-12-24
+
+[[projects]]
+title = "Detecting a type of stroke from EEG"
+when = "2022"
+text = "Models that tell whether a stroke patient has a large vessel occlusion, from EEG and clinical data. Made with three teammates."
+cv = "Stroke (LVO) classification from EEG"
+cv_dates = "04/2022"
+source = "CV, project report"
+checked = 2026-12-24
+
+
+# ---- Projects not shown on the page. To show one, change [[hidden_projects]] to [[projects]] and move it up.
+
+[[hidden_projects]]
+title = "fire-control"
+when = "2021 to 2022"
+text = "A package for using Firebase in React apps. I led the student team that built it."
+url = "https://www.npmjs.com/package/@gdsc-ualberta/fire-control"
+cv = "Vice President, Google Developer Student Club"
+cv_dates = "09/2021 – 09/2022"
+source = "CV, npm"
+checked = 2026-12-24
+
+[[hidden_projects]]
+title = "Code to Give"
+when = "2021"
+text = "A web app for the nonprofit Fillactive. My team won the Fillactive challenge at this Morgan Stanley hackathon in Montréal."
+url = "https://www.businesswire.com/news/home/20210922005727/en/Morgan-Stanley-Code-to-Give-Hackathon-Provides-Montreal-Nonprofits-DESTA-Fillactive-and-La-Tabl%C3%A9e-des-Chefs-with-Technology-Solutions-to-Drive-their-Essential-Community-Work"
+cv = "Morgan Stanley Code to Give"
+cv_dates = "10/2021"
+source = "CV, press release"
+checked = 2026-12-24
+
+[[hidden_projects]]
+title = "stats265"
+when = "2021"
+text = "A small Python package for the distributions in my first statistics course."
+url = "https://pypi.org/project/stats265/"
+source = "PyPI"
+checked = 2026-12-24
+
+[[hidden_projects]]
+title = "Flights and early Covid-19 cases in Africa"
+when = "2020"
+text = "International arrivals compared with case counts, with Akrash Sharma and Xiang Zhang."
+source = "Project report"
+checked = 2026-12-24
+
+
+# ---- Writing and videos. Published pieces only; the build sorts them, newest first.
+# date = the day on the live page. also = the same piece somewhere else.
+
+[writing_settings]
+show = 5
+
+[[writing]]
+title = "Forgiving isn't forgetting: what forgiveness is (and isn't)"
+where = "Faith and Hobbies, YouTube"
+date = 2026-11-22
+url = "https://www.youtube.com/watch?v=V8BJmD7hwlk"
+checked = 2026-12-24
+
+[[writing]]
+title = "Nobody can make a pencil alone (1 Peter 4:10)"
+where = "Faith and Hobbies, YouTube"
+date = 2026-10-24
+url = "https://www.youtube.com/watch?v=_pln1q3x4zM"
+checked = 2026-12-24
+
+[[writing]]
+title = "Is it Okay to have doubts?"
+where = "Faith and Hobbies, Substack. Part 3 of 3."
+date = 2026-10-15
+url = "https://faithandhobbies.substack.com/p/is-it-okay-to-have-doubts"
+checked = 2026-12-24
+
+[[writing]]
+title = "Bringing Shona back into the room"
+where = "Afri Speak, Substack"
+date = 2026-10-02
+url = "https://afrispeak.substack.com/p/bringing-shona-back-into-the-room"
+checked = 2026-12-24
+
+[[writing]]
+title = "As the child did, without the rope"
+where = "Faith and Hobbies, Substack"
+date = 2026-09-29
+url = "https://faithandhobbies.substack.com/p/as-the-child-did-without-the-rope"
+also = ["https://medium.com/@faithAndHobbies/as-the-child-did-without-the-rope-4bd943b0c61a"]
+checked = 2026-12-24
+
+[[writing]]
+title = "Is it okay to have doubts [part 2]"
+where = "Faith and Hobbies, Substack"
+date = 2026-04-20
+url = "https://faithandhobbies.substack.com/p/is-it-okay-to-have-doubts-part-2-79ad2e7ab91a"
+also = ["https://medium.com/@faithAndHobbies/is-it-okay-to-have-doubts-part-2-79ad2e7ab91a"]
+checked = 2026-12-24
+
+[[writing]]
+title = "Is it okay to have doubts"
+where = "Faith and Hobbies, Substack"
+date = 2026-04-13
+url = "https://faithandhobbies.substack.com/p/is-it-okay-to-have-doubts-cc137aafd6ec"
+also = ["https://medium.com/@faithAndHobbies/is-it-okay-to-have-doubts-cc137aafd6ec"]
+checked = 2026-12-24
+
+[[writing]]
+title = "Prince of Peace (Part 3): Living in the Reality of Christ’s Infinite Reward"
+where = "Faith and Hobbies, Medium"
+date = 2025-03-10
+url = "https://medium.com/@faithAndHobbies/prince-of-peace-part-3-living-in-the-reality-of-christs-infinite-reward-923b29bf4a80"
+checked = 2026-12-24
+
+[[writing]]
+title = "Prince of peace — part 2"
+where = "Faith and Hobbies, Medium"
+date = 2025-01-27
+url = "https://medium.com/@faithAndHobbies/prince-of-peace-part-2-6aa6a0201f44"
+checked = 2026-12-24
+
+[[writing]]
+title = "Prince of Peace — part 1"
+where = "Faith and Hobbies, Medium"
+date = 2025-01-11
+url = "https://medium.com/@faithAndHobbies/prince-of-peace-part-1-ec31072acbcd"
+checked = 2026-12-24
+
+[[writing]]
+title = "Forgiveness - extended"
+where = "Faith and Hobbies, Medium"
+date = 2024-10-07
+url = "https://medium.com/@faithAndHobbies/forgiveness-6f58d4174e15"
+also = ["https://medium.com/@faithAndHobbies/forgiveness-dac3e5ff7c46"]
+checked = 2026-12-24
+
+# Where the rest lives. feed = what check.py reads.
+[[places]]
+name = "Faith and Hobbies on Substack"
+url = "https://faithandhobbies.substack.com"
+feed = "https://faithandhobbies.substack.com/feed"
+[[places]]
+name = "Medium"
+url = "https://medium.com/@faithAndHobbies"
+feed = "https://medium.com/feed/@faithAndHobbies"
+[[places]]
+name = "YouTube"
+url = "https://www.youtube.com/@FaithAndHobbies"
+feed = "https://www.youtube.com/feeds/videos.xml?channel_id=UCKYFJy-VGppKaWDEBrejFrQ"
+[[places]]
+name = "Afri Speak on Substack"
+url = "https://afrispeak.substack.com"
+feed = "https://afrispeak.substack.com/feed"
+
+
+# ---- Work
+
+[[work]]
+title = "Amazon, Software Development Engineer"
+when = "2023 to 2026"
+text = "S3 Index features, plus work for the launch of S3 Tables and the preview of S3 Vectors."
+cv = "Software Development Engineer, Amazon"
+cv_dates = "07/2023 – 09/2026"
+source = "CV"
+checked = 2026-12-24
+
+[[work]]
+title = "Kule Institute for Advanced Study, Research Assistant"
+when = "2023"
+text = "An information retrieval approach for a large study on accent perception."
+cv = "Research Assistant, Kule Institute"
+cv_dates = "01/2023 – 07/2023"
+source = "CV"
+checked = 2026-12-24
+
+[[work]]
+title = "University of Alberta, Teaching Assistant"
+when = "2022 to 2023"
+text = "Intelligent Systems, and Formal Systems and Logic."
+cv = "Teaching Assistant"
+cv_dates = "08/2022 – 05/2023"
+source = "CV"
+checked = 2026-12-24
+
+[[work]]
+title = "Morgan Stanley, Software Developer Intern"
+when = "2022"
+text = "A Kafka to MongoDB pipeline, and a site that cut a 3-hour process to under 2 minutes."
+cv = "Software Developer Intern, Morgan Stanley"
+cv_dates = "05/2022 – 12/2022"
+source = "CV"
+checked = 2026-12-24
+
+[[work]]
+title = "Ministry of Health and Child Care, Software Engineer Intern"
+when = "2021"
+text = "Reusable components for Zimbabwe’s electronic health record system."
+cv = "Software Engineer Intern, Ministry of Health"
+cv_dates = "05/2021 – 09/2021"
+source = "CV"
+checked = 2026-12-24
+
+
+# ---- Education and awards
+
+[[education]]
+title = "MSc in Computing Science (thesis)"
+when = "From Jan 2027"
+text = "University of Alberta"
+cv = "MSc in Computing Science (thesis)"
+cv_dates = "starting 01/2027"
+source = "CV"
+checked = 2026-12-24
+
+[[education]]
+title = "BSc in Computing Science"
+note = "First Class Honors"  # small italic line under the title
+when = "2019 to 2023"
+text = "University of Alberta"
+cv = "BSc in Computing Science, First Class Honors"
+cv_dates = "09/2019 – 05/2023"
+source = "CV"
+checked = 2026-12-24
+
+
+# ---- Awards. In the CV, not shown on the page. To show one, change [[awards]] to [[education]].
+
+[[awards]]
+title = "Bronze medal"
+when = "2019"
+text = "Pan African Mathematics Olympiad"
+cv = "Bronze Medal, Pan African Mathematics Olympiad"
+cv_dates = "05/2019"
+source = "CV"
+checked = 2026-12-24
+
+
+# ---- Numbers. In the CV, not shown on the page. cv = the words the CV uses.
+
+[[numbers]]
+name = "Afri Speak learners"
+cv = "over 200 learners"
+source = "Product analytics"
+checked = 2026-12-24
+
+[[numbers]]
+name = "Afri Speak countries"
+cv = "18 countries"
+source = "Product analytics"
+checked = 2026-12-24
+
+[[numbers]]
+name = "Afri Speak word reviews"
+cv = "more than 7,400 word reviews"
+source = "Product analytics"
+checked = 2026-12-24
+
+
+# ---- Left out on purpose, so check.py doesn't ask again.
+
+[left_out]
+cv_lines = ["NeurAlbertaTech", "ICPC North America"]
+pieces = ["https://www.youtube.com/shorts/7IoSi86QU6w"]
