@@ -1,0 +1,50 @@
+# Builds the site and publishes it to GitHub Pages on every change to master.
+# Publishing here is free; there is no charge per update.
+name: Publish to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One publish at a time; a newer one waits for the one in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm ci
+      - run: npm run build
+        env:
+          # Empty once the site is on its own domain; "/web_portfolio" on the github.io address.
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Keep the old CV address working
+        run: mkdir -p out/public/documents && cp out/documents/Tanya.pdf out/public/documents/Tanya.pdf
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

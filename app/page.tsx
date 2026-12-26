@@ -8,9 +8,12 @@ import { loadSite, type Entry } from "@/lib/site";
 const tidy = (s: string) =>
   s.replaceAll("Afri Speak", "Afri\u00a0Speak").replace(/\b(\d+)-hour\b/g, "$1\u2011hour");
 
+// Empty on the real domain. See next.config.ts.
+const BASE = process.env.PAGES_BASE_PATH ?? "";
+
 const SECTIONS = [
   { id: "projects", label: "Projects" },
-  { id: "writing", label: "Writing and videos", short: "Writing" },
+  { id: "writing", label: "Posts and videos", short: "Posts" },
   { id: "work", label: "Work" },
   { id: "education", label: "Education" },
 ];
@@ -91,7 +94,7 @@ export default function Page() {
             <ul className="side-links mt-8 flex flex-wrap gap-x-6 gap-y-1">
               {site.links.map((link) => (
                 <li key={link.name}>
-                  <a className="link inline-block py-2 lg:py-1" href={link.url}>
+                  <a className="link inline-block py-2 lg:py-1" href={link.url.startsWith("/") ? BASE + link.url : link.url}>
                     {link.name}
                   </a>
                 </li>
