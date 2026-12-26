@@ -38,7 +38,7 @@ export default function ThemeToggle() {
           data-sets={name}
           aria-pressed={theme === name}
           onClick={() => choose(name)}
-          className="cursor-pointer py-1 hover:text-ink"
+          className="cursor-pointer py-2 hover:text-ink lg:py-1"
         >
           {name === "light" ? "Light" : "Dark"}
         </button>
