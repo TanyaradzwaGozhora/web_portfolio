@@ -6,10 +6,10 @@
 
 [intro]
 paragraphs = [
-  "I’m Tanya, a software engineer. I worked on Amazon S3 in Vancouver, and in January 2027 I start a thesis-based master’s in Computing Science at the University of Alberta.",
+  "I’m Tanya, a master’s student at the University of Alberta.",
   "I’m interested in speech and language technology for Shona and other low-resource languages.",
 ]
-description = "Software engineer starting a master’s in Computing Science at the University of Alberta in January 2027. Interested in speech and language technology for Shona and other low-resource languages."
+description = "Master’s student in Computing Science at the University of Alberta. Interested in speech and language technology for Shona and other low-resource languages."
 source = "CV"
 checked = 2026-12-24
 
