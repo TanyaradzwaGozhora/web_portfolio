@@ -1,5 +1,5 @@
 import LineUpDemo from "@/components/LineUpDemo";
-import SectionNav from "@/components/SectionNav";
+import SectionNav, { SectionBar } from "@/components/SectionNav";
 import ThemeToggle from "@/components/ThemeToggle";
 import Voices from "@/components/Voices";
 import { loadSite, type Entry } from "@/lib/site";
@@ -10,7 +10,7 @@ const tidy = (s: string) =>
 
 const SECTIONS = [
   { id: "projects", label: "Projects" },
-  { id: "writing", label: "Writing and videos" },
+  { id: "writing", label: "Writing and videos", short: "Writing" },
   { id: "work", label: "Work" },
   { id: "education", label: "Education" },
 ];
@@ -54,7 +54,7 @@ function Section({
 }) {
   const label = SECTIONS.find((s) => s.id === id)!.label;
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-8 border-t border-rule pb-16 pt-5">
+    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-14 border-t border-rule pb-12 pt-5 sm:pb-16 lg:scroll-mt-8">
       <h2 id={`${id}-heading`} className="text-xl font-semibold" style={{ fontStretch: "112%" }}>
         {label}
       </h2>
@@ -68,35 +68,42 @@ function Section({
 export default function Page() {
   const site = loadSite();
   return (
-    <div className="mx-auto max-w-[74rem] px-6 sm:px-10 lg:grid lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-x-24">
-      <header className="pb-14 pt-8 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:overflow-y-auto lg:py-12">
+    <div className="mx-auto max-w-[74rem] px-6 sm:px-10 lg:grid lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-x-16 xl:gap-x-24">
+      <header className="side pb-9 pt-6 sm:pt-8 md:pb-12">
         <div className="flex items-center justify-between gap-4">
           <h1 className="font-semibold">Tanyaradzwa Gozhora</h1>
           <ThemeToggle />
         </div>
 
-        <Voices />
+        {/* Tablets: drawing on the left, words on the right. Phones and wide screens: one column. */}
+        <div className="md:grid md:grid-cols-[20rem_minmax(0,1fr)] md:items-start md:gap-x-12 lg:contents">
+          <Voices />
 
-        <div className="mt-7 space-y-4">
-          {site.intro.map((paragraph) => (
-            <p key={paragraph}>{tidy(paragraph)}</p>
-          ))}
+          <div className="lg:contents">
+            <div className="side-intro mt-7 max-w-[34rem] space-y-4 md:mt-10">
+              {site.intro.map((paragraph) => (
+                <p key={paragraph}>{tidy(paragraph)}</p>
+              ))}
+            </div>
+
+            <SectionNav sections={SECTIONS} />
+
+            <ul className="side-links mt-8 flex flex-wrap gap-x-6 gap-y-1">
+              {site.links.map((link) => (
+                <li key={link.name}>
+                  <a className="link inline-block py-2 lg:py-1" href={link.url}>
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-
-        <SectionNav sections={SECTIONS} />
-
-        <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-1 lg:mt-auto lg:pt-9">
-          {site.links.map((link) => (
-            <li key={link.name}>
-              <a className="link inline-block py-1" href={link.url}>
-                {link.name}
-              </a>
-            </li>
-          ))}
-        </ul>
       </header>
 
-      <main className="pb-10 lg:pt-12">
+      <SectionBar sections={SECTIONS} />
+
+      <main className="side-main pb-10">
         <Section id="projects" note={site.notes.projects} entries={site.projects} />
         <Section id="writing" note={site.notes.writing} entries={site.writing}>
           <p className="mt-7 sm:pl-[8.75rem]">

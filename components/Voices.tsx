@@ -128,7 +128,7 @@ export default function Voices() {
   );
 
   return (
-    <div className="mt-10">
+    <div className="side-voices mt-6 max-w-[26rem] sm:mt-8 md:mt-10 md:max-w-[22rem]">
       <p className="sr-only">
         A drawing of two people. One speaks and the other listens, in Shona, Ndebele, Chichewa and Lingala in turn.
       </p>
@@ -144,7 +144,7 @@ export default function Voices() {
         <button
           type="button"
           onClick={() => setPlaying((p) => !p)}
-          className="mt-1 cursor-pointer py-1 text-[0.9375rem] text-quiet underline decoration-rule underline-offset-4 hover:text-ink"
+          className="mt-1 cursor-pointer py-2 text-[0.9375rem] lg:py-1 text-quiet underline decoration-rule underline-offset-4 hover:text-ink"
         >
           {playing ? "Pause" : "Play"}
         </button>

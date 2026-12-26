@@ -99,3 +99,70 @@ input[type="range"] {
     transition-duration: 0ms !important;
   }
 }
+
+/* Big monitors: everything grows a little, so the page is not a small island. */
+@media (min-width: 100rem) {
+  html {
+    font-size: clamp(100%, 0.5rem + 0.5vw, 125%);
+  }
+}
+
+/*
+  Wide screens: the left column stays in view while the right one scrolls.
+  --u is the gap between its parts. It shrinks on short screens so the
+  links at the bottom are never cut off.
+*/
+@media (min-width: 64rem) {
+  .side {
+    --u: clamp(0.75rem, (100dvh - 37rem) / 6, 2.5rem);
+    padding-block: calc(var(--u) * 1.2);
+  }
+  .side-main {
+    padding-top: calc(var(--u) * 1.2);
+  }
+  .side-voices {
+    margin-top: var(--u);
+  }
+  .side-intro {
+    margin-top: calc(var(--u) * 0.7);
+  }
+  .side-nav {
+    margin-top: var(--u);
+  }
+  .side-links {
+    margin-top: calc(var(--u) * 0.9);
+  }
+}
+
+/* Tall enough to hold the column: pin it, and push the links to the bottom. */
+@media (min-width: 64rem) and (min-height: 32.5rem) {
+  .side {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100dvh;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .side-links {
+    margin-top: auto;
+    padding-top: calc(var(--u) * 0.9);
+  }
+}
+
+/* Short laptop screens: the section menu goes, the rest stays. */
+@media (min-width: 64rem) and (max-height: 41.49rem) {
+  .side {
+    --u: clamp(0.75rem, (100dvh - 28.5rem) / 5, 2.5rem);
+  }
+  .side .side-nav {
+    display: none;
+  }
+}
+
+/* Phones and tablets: the bar at the top already draws a line, so the first section does not. */
+@media (max-width: 63.99rem) {
+  .side-main > section:first-child {
+    border-top-width: 0;
+  }
+}
